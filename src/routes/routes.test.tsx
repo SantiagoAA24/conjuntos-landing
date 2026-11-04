@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { routes } from '@/App'
+import { hero } from '@/content/home'
 import { site } from '@/content/site'
 
 vi.mock('@/components/Seo', () => ({
@@ -27,8 +28,28 @@ describe('rutas', () => {
   it('renderiza el h1 de inicio', async () => {
     renderAt('/')
     expect(
-      await screen.findByRole('heading', { level: 1, name: site.pages.home.h1 }),
+      await screen.findByRole('heading', { level: 1, name: hero.h1 }),
     ).toBeInTheDocument()
+  })
+
+  it('tiene un solo h1 en inicio', async () => {
+    renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: hero.h1 })
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  })
+
+  it('enlaza los CTAs del hero a /demo y #como', async () => {
+    renderAt('/')
+    const heroSection = await screen.findByRole('region', { name: hero.h1 })
+
+    expect(
+      within(heroSection).getByRole('link', { name: hero.primaryCta.label }),
+    ).toHaveAttribute('href', '/demo')
+    expect(
+      within(heroSection).getByRole('link', {
+        name: hero.secondaryCta.label,
+      }),
+    ).toHaveAttribute('href', '#como')
   })
 
   it('renderiza el h1 de demo', async () => {
@@ -73,7 +94,7 @@ describe('rutas', () => {
 
   it('pone "Saltar al contenido" como primer elemento enfocable', async () => {
     renderAt('/')
-    await screen.findByRole('heading', { level: 1, name: site.pages.home.h1 })
+    await screen.findByRole('heading', { level: 1, name: hero.h1 })
 
     const first = firstFocusable()
     expect(first).not.toBeNull()
