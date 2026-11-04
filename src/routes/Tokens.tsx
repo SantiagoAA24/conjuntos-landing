@@ -23,9 +23,9 @@ const palette = [
   { name: 'deep', className: 'bg-deep' },
 ] as const
 
-export function TokensPage() {
+export function Component() {
   return (
-    <main className="container space-y-16 py-12">
+    <div className="container space-y-16 py-12">
       <header className="space-y-3">
         <p className="text-small font-bold text-accent">Design system</p>
         <h1 className="text-h1-mobile md:text-h1">Tokens de Conjuntos</h1>
@@ -119,6 +119,6 @@ export function TokensPage() {
           </div>
         </Card>
       </section>
-    </main>
+    </div>
   )
 }

@@ -1,0 +1,7 @@
+export { Footer } from '@/components/layout/Footer'
+export { Layout } from '@/components/layout/Layout'
+export type { LayoutVariant } from '@/components/layout/Layout'
+export { Logo } from '@/components/layout/Logo'
+export { MinimalFooter } from '@/components/layout/MinimalFooter'
+export { MinimalHeader } from '@/components/layout/MinimalHeader'
+export { Nav } from '@/components/layout/Nav'
