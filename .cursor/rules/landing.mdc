@@ -1,0 +1,22 @@
+---
+description: Contexto y reglas de la landing de Conjuntos
+alwaysApply: true
+---
+
+Este repositorio ES la landing de Conjuntos (app para conjuntos residenciales y edificios en Colombia). Cuando `docs/landing/PLAN.md` mencione la carpeta `landing/`, se refiere a la raíz de este repo.
+
+Antes de empezar cualquier paso, lee `docs/landing/SYSTEM_DESIGN.md` y mira las pantallas que el paso indique en `docs/landing/screens/` (hay recortes por sección en `screens/slices/`). Los textos exactos están en `docs/landing/COPY.md` y los tokens en `docs/landing/tokens.json`.
+
+Stack: Vite, React, TypeScript estricto, React Router, vite-react-ssg (prerender), Tailwind 3, React Hook Form, Zod, lucide-react, Vitest, Playwright. Gestor: npm.
+
+Reglas:
+- Todo el texto de la interfaz va en español y sale de `src/content/`; los componentes no escriben texto.
+- Colores, radios y tamaños solo desde los tokens de Tailwind; nunca valores sueltos en JSX.
+- Sin sombras (tarjetas con borde de 1px), sin emojis, sin imágenes de stock.
+- Objetivos táctiles de al menos 44px; foco visible de 3px en el color accent.
+- Sin scripts, fuentes ni imágenes de terceros; la fuente DM Sans se sirve desde el propio sitio.
+- Todo `fetch` pasa por `src/lib/api.ts`. No guardes datos del formulario en localStorage ni cookies.
+- No inventes cifras, testimonios ni logos. Los datos pendientes se escriben como marcadores, por ejemplo `[PRECIO]`, y viven solo en `src/content/site.ts`.
+- Sin `any`. Cada paso termina con lint, typecheck y tests en verde.
+- Un paso por conversación y un commit por paso, con el mensaje que indica el plan.
+- No agregues dependencias sin avisar.
