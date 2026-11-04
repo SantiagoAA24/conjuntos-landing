@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { routes } from '@/App'
-import { hero } from '@/content/home'
+import { hero, solution } from '@/content/home'
 import { site } from '@/content/site'
 
 vi.mock('@/components/Seo', () => ({
@@ -100,5 +100,39 @@ describe('rutas', () => {
     expect(first).not.toBeNull()
     expect(first).toHaveAttribute('href', '#contenido')
     expect(first).toHaveTextContent(site.ui.saltarAlContenido)
+  })
+
+  it('renderiza las seis tarjetas de solución y los cuatro ítems en construcción', async () => {
+    renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: hero.h1 })
+
+    for (const feature of solution.features) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: feature.title }),
+      ).toBeInTheDocument()
+    }
+
+    for (const item of solution.comingSoon.items) {
+      expect(screen.getByText(item)).toBeInTheDocument()
+    }
+  })
+
+  it('enlaza el menú a anclas existentes (salvo Preguntas)', async () => {
+    renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: hero.h1 })
+
+    const nav = screen.getByRole('navigation', { name: 'Principal' })
+    const anchorsReady = site.nav.links.filter(
+      (link) => link.href !== '/#preguntas',
+    )
+
+    for (const link of anchorsReady) {
+      const id = link.href.replace('/#', '')
+      expect(document.getElementById(id)).not.toBeNull()
+      expect(within(nav).getByRole('link', { name: link.label })).toHaveAttribute(
+        'href',
+        link.href,
+      )
+    }
   })
 })

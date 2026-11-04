@@ -1,4 +1,15 @@
-import { Hero, Problem, TrustBar } from '@/components/sections'
+import {
+  FinalCta,
+  Hero,
+  HowItWorks,
+  Pilot,
+  Pricing,
+  Problem,
+  Roles,
+  Security,
+  Solution,
+  TrustBar,
+} from '@/components/sections'
 import { Seo } from '@/components/Seo'
 import { site } from '@/content/site'
 
@@ -15,6 +26,13 @@ export function Home() {
       <Hero />
       <TrustBar />
       <Problem />
+      <Solution />
+      <HowItWorks />
+      <Roles />
+      <Security />
+      <Pilot />
+      <Pricing />
+      <FinalCta />
     </>
   )
 }
