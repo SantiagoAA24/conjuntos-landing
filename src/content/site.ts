@@ -27,7 +27,7 @@ export const site = {
       { label: 'Cómo funciona', href: '/#como' },
       { label: 'Seguridad', href: '/#seguridad' },
       { label: 'Piloto', href: '/#piloto' },
-      { label: 'Preguntas', href: '/#preguntas' },
+      { label: 'Preguntas', href: '/#faq' },
     ],
   },
   footer: {

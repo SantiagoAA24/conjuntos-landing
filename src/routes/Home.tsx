@@ -1,4 +1,5 @@
 import {
+  Faq,
   FinalCta,
   Hero,
   HowItWorks,
@@ -11,7 +12,9 @@ import {
   TrustBar,
 } from '@/components/sections'
 import { Seo } from '@/components/Seo'
+import { faq } from '@/content/home'
 import { site } from '@/content/site'
+import { faqPageJsonLd } from '@/lib/faqJsonLd'
 
 export function Home() {
   const page = site.pages.home
@@ -22,6 +25,7 @@ export function Home() {
         title={page.seo.title}
         description={page.seo.description}
         path={page.path}
+        jsonLd={faqPageJsonLd(faq.items)}
       />
       <Hero />
       <TrustBar />
@@ -32,6 +36,7 @@ export function Home() {
       <Security />
       <Pilot />
       <Pricing />
+      <Faq />
       <FinalCta />
     </>
   )

@@ -75,6 +75,12 @@ export type PilotWeek = {
   body: string
 }
 
+export type FaqItem = {
+  id: string
+  question: string
+  answer: string
+}
+
 export const hero = {
   pill: 'Para propiedad horizontal en Colombia',
   h1: 'Tu conjunto, en un solo lugar: avisos, cobro, pago en línea y solicitudes.',
@@ -346,6 +352,41 @@ export const pricing = {
     label: 'Hablemos de tu conjunto',
     href: '/demo',
   } satisfies HomeCta,
+}
+
+export const faq = {
+  title: 'Preguntas frecuentes',
+  items: [
+    {
+      id: 'faq-empezar',
+      question: '¿Qué necesita mi conjunto para empezar?',
+      answer:
+        'Una lista de unidades y residentes y los datos de cobro. Cargamos contigo el directorio y configuramos la app durante el piloto.',
+    },
+    {
+      id: 'faq-pagos',
+      question: '¿Cómo pagan los residentes la administración?',
+      answer:
+        'En línea, con PSE, Nequi, Daviplata o tarjeta, a través de Wompi. El pago se aplica solo a la deuda y el residente recibe su comprobante por correo. Las comisiones las define Wompi.',
+    },
+    {
+      id: 'faq-seguridad',
+      question: '¿Mis datos están seguros?',
+      answer:
+        'Cada conjunto ve únicamente su información. Los datos personales se tratan conforme a la Ley 1581 de 2012, con autorización explícita del residente. No usamos biometría.',
+    },
+    {
+      id: 'faq-modulos',
+      question: '¿Y las reservas, los visitantes, los paquetes y las asambleas?',
+      answer:
+        'Están en construcción y llegarán a la app por etapas. El piloto no depende de ellos: empiezas con comunicados, cobro, pagos y solicitudes.',
+    },
+    {
+      id: 'faq-piloto',
+      question: '¿Cuánto cuesta y cuánto dura el piloto?',
+      answer: `El piloto dura cuatro semanas con acompañamiento. El precio por unidad y las condiciones los conversamos en la demo: ${site.precio} y ${site.condicionesPiloto}.`,
+    },
+  ] satisfies FaqItem[],
 }
 
 export const finalCta = {

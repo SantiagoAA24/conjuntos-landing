@@ -6,9 +6,16 @@ type SeoProps = {
   description: string
   path: string
   noindex?: boolean
+  jsonLd?: object
 }
 
-export function Seo({ title, description, path, noindex = false }: SeoProps) {
+export function Seo({
+  title,
+  description,
+  path,
+  noindex = false,
+  jsonLd,
+}: SeoProps) {
   const canonical = `https://${site.dominio}${path === '/' ? '' : path}`
   const robots = noindex ? 'noindex, nofollow' : 'index, follow'
 
@@ -29,6 +36,10 @@ export function Seo({ title, description, path, noindex = false }: SeoProps) {
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+
+      {jsonLd ? (
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      ) : null}
     </Head>
   )
 }

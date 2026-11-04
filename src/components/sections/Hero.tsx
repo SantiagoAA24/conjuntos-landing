@@ -36,11 +36,11 @@ export function Hero() {
           <p className="text-small text-ink-muted">{hero.footnote}</p>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
-          <div className="flex items-start gap-4">
+        <div className="flex max-w-full justify-center lg:justify-end">
+          <div className="flex max-w-full items-start gap-4">
             <div
               className={cn(
-                'w-[260px] overflow-hidden rounded-[32px] border border-border lg:w-[250px]',
+                'w-full max-w-[260px] overflow-hidden rounded-[32px] border border-border lg:w-[250px]',
               )}
             >
               <img

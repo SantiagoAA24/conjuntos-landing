@@ -117,16 +117,13 @@ describe('rutas', () => {
     }
   })
 
-  it('enlaza el menú a anclas existentes (salvo Preguntas)', async () => {
+  it('enlaza el menú a anclas existentes', async () => {
     renderAt('/')
     await screen.findByRole('heading', { level: 1, name: hero.h1 })
 
     const nav = screen.getByRole('navigation', { name: 'Principal' })
-    const anchorsReady = site.nav.links.filter(
-      (link) => link.href !== '/#preguntas',
-    )
 
-    for (const link of anchorsReady) {
+    for (const link of site.nav.links) {
       const id = link.href.replace('/#', '')
       expect(document.getElementById(id)).not.toBeNull()
       expect(within(nav).getByRole('link', { name: link.label })).toHaveAttribute(

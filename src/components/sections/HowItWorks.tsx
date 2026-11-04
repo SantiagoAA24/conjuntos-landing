@@ -36,8 +36,8 @@ export function HowItWorks() {
           <p className="text-body text-ink-muted">{howItWorks.footnote}</p>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
-          <div className="hidden w-full overflow-hidden rounded-card border border-border lg:block">
+        <div className="flex max-w-full justify-center lg:justify-end">
+          <div className="hidden w-full max-w-full overflow-hidden rounded-card border border-border lg:block">
             <div className="flex h-9 items-center gap-1.5 border-b border-border-soft bg-ground px-3">
               <span className="h-2.5 w-2.5 rounded-pill bg-border-strong" />
               <span className="h-2.5 w-2.5 rounded-pill bg-border-strong" />
@@ -49,18 +49,18 @@ export function HowItWorks() {
               width={howItWorks.desktop.width}
               height={howItWorks.desktop.height}
               decoding="async"
-              className="block h-auto w-full"
+              className="block h-auto w-full max-w-full"
             />
           </div>
 
-          <div className="w-[260px] overflow-hidden rounded-[32px] border border-border lg:hidden">
+          <div className="w-full max-w-[260px] overflow-hidden rounded-[32px] border border-border lg:hidden">
             <img
               src={howItWorks.mobile.src}
               alt={howItWorks.mobile.alt}
               width={howItWorks.mobile.width}
               height={howItWorks.mobile.height}
               decoding="async"
-              className="block h-auto w-full"
+              className="block h-auto w-full max-w-full"
             />
           </div>
         </div>
