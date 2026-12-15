@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { routes } from '@/App'
-import { hero, howItWorks, solution } from '@/content/home'
+import { hero, howItWorks, roles, solution } from '@/content/home'
 import { site } from '@/content/site'
 
 vi.mock('@/components/Seo', () => ({
@@ -136,6 +136,26 @@ describe('rutas', () => {
     expect(
       howItWorks.phases.flatMap((phase) => phase.items),
     ).toHaveLength(13)
+  })
+
+  it('renderiza los cuatro perfiles de roles', async () => {
+    renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: hero.h1 })
+
+    expect(roles.cards).toHaveLength(4)
+
+    const rolesSection = document.getElementById('roles')
+    expect(rolesSection).not.toBeNull()
+
+    for (const card of roles.cards) {
+      expect(
+        within(rolesSection!).getByRole('heading', {
+          level: 3,
+          name: card.title,
+        }),
+      ).toBeInTheDocument()
+      expect(within(rolesSection!).getByText(card.summary)).toBeInTheDocument()
+    }
   })
 
   it('enlaza el menú a anclas existentes', async () => {

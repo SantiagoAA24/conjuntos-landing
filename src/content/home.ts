@@ -3,6 +3,7 @@ import {
   Building2,
   Clock,
   CreditCard,
+  DoorOpen,
   Eye,
   FileText,
   KeyRound,
@@ -327,6 +328,8 @@ export const roles = {
         'Ve cuánto debe y paga en línea',
         'Recibe comunicados y confirma lectura',
         'Crea solicitudes y las sigue',
+        'Reserva zonas comunes e invita visitas',
+        'Recibe avisos de paquetes',
         'Descarga sus comprobantes',
       ],
     },
@@ -339,6 +342,7 @@ export const roles = {
         'Publica avisos por audiencia',
         'Atiende solicitudes con responsable',
         'Programa mantenimientos',
+        'Aprueba reservas y revisa la bitácora',
       ],
     },
     {
@@ -350,6 +354,17 @@ export const roles = {
         'Ve el estado de las solicitudes',
         'Accede al registro de actividad',
         'Decide con datos',
+      ],
+    },
+    {
+      icon: DoorOpen,
+      title: 'Portería',
+      summary:
+        'Registra visitas, paquetes y novedades desde el celular, valida invitaciones con código QR y puede avisar al instante de una emergencia.',
+      bullets: [
+        'Registra visitas, paquetes y novedades',
+        'Valida invitaciones con código QR',
+        'Avisa al instante de una emergencia',
       ],
     },
   ] satisfies RoleCard[],
