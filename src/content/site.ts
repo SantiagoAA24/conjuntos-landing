@@ -1,6 +1,16 @@
+function siteUrlFromEnv(): string {
+  const raw = import.meta.env.VITE_SITE_URL
+  if (!raw || raw.trim() === '') {
+    return 'https://[DOMINIO]'
+  }
+  return raw.replace(/\/$/, '')
+}
+
 export const site = {
   nombre: 'Conjuntos',
   eslogan: 'La app para conjuntos residenciales y edificios en Colombia.',
+  /** URL pública sin barra final, p. ej. https://usuario.github.io/conjuntos-landing */
+  url: siteUrlFromEnv(),
   dominio: '[DOMINIO]',
   precio: '[PRECIO]',
   condicionesPiloto: '[CONDICIONES DEL PILOTO]',
@@ -9,6 +19,7 @@ export const site = {
   razonSocial: '[RAZÓN SOCIAL]',
   nit: '[NIT]',
   plazoRespuesta: '[PLAZO DE RESPUESTA]',
+  privacidadRevisada: false,
   ui: {
     saltarAlContenido: 'Saltar al contenido',
     ingresar: 'Ingresar',
@@ -79,6 +90,8 @@ export const site = {
     },
     notFound: {
       h1: 'Página no encontrada',
+      path: '/404',
+      body: 'La página que buscas no existe o fue movida. Si necesitas ayuda, escríbenos:',
       seo: {
         title: 'Página no encontrada — Conjuntos',
         description: 'La página que buscas no existe o fue movida.',

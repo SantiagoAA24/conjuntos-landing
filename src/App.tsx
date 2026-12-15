@@ -43,6 +43,10 @@ export const routes: RouteRecord[] = [
         element: <Privacidad />,
       },
       {
+        path: '404',
+        element: <NotFound />,
+      },
+      {
         path: '*',
         element: <NotFound />,
       },

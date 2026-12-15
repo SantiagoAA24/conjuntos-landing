@@ -16,6 +16,13 @@ import { faq } from '@/content/home'
 import { site } from '@/content/site'
 import { faqPageJsonLd } from '@/lib/faqJsonLd'
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.nombre,
+  url: site.url,
+} as const
+
 export function Home() {
   const page = site.pages.home
 
@@ -25,7 +32,7 @@ export function Home() {
         title={page.seo.title}
         description={page.seo.description}
         path={page.path}
-        jsonLd={faqPageJsonLd(faq.items)}
+        jsonLd={[organizationJsonLd, faqPageJsonLd(faq.items)]}
       />
       <Hero />
       <TrustBar />

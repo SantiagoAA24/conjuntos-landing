@@ -33,6 +33,16 @@ async function loadPrivacidadRevisada() {
   }
 }
 
+function loadSiteUrl() {
+  const fromEnv = process.env.VITE_SITE_URL
+  if (fromEnv !== undefined && fromEnv !== '') {
+    return fromEnv
+  }
+
+  // Sin env en el proceso, el valor por defecto del código es el marcador.
+  return 'https://[DOMINIO]'
+}
+
 const findings = []
 const files = await walk(distDir)
 
@@ -48,6 +58,18 @@ const privacy = await loadPrivacidadRevisada()
 if (!privacy.present || !privacy.value) {
   findings.push(
     'src/content/site.ts: privacidadRevisada debe ser true antes de publicar',
+  )
+}
+
+const siteUrl = loadSiteUrl()
+if (!siteUrl.startsWith('https://')) {
+  findings.push(
+    `site.url / VITE_SITE_URL debe empezar con https:// (recibido: ${JSON.stringify(siteUrl)})`,
+  )
+}
+if (siteUrl.endsWith('/')) {
+  findings.push(
+    'site.url / VITE_SITE_URL no debe terminar en barra (ej. https://usuario.github.io/conjuntos-landing)',
   )
 }
 

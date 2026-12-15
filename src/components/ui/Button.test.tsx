@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { Button } from './Button'
 
@@ -9,7 +10,11 @@ describe('Button', () => {
   })
 
   it('renderiza un enlace cuando recibe href', () => {
-    render(<Button href="/tokens">Ver tokens</Button>)
+    render(
+      <MemoryRouter>
+        <Button href="/tokens">Ver tokens</Button>
+      </MemoryRouter>,
+    )
     const link = screen.getByRole('link', { name: 'Ver tokens' })
     expect(link).toBeInTheDocument()
     expect(link.tagName).toBe('A')

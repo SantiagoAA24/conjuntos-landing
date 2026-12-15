@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { security } from '@/content/home'
 import { Card, IconCircle } from '@/components/ui'
 import { SectionHeader } from './SectionHeader'
@@ -32,12 +33,12 @@ export function Security() {
 
         <p className="text-small text-ink-muted">
           {security.privacyBefore}
-          <a
-            href={security.privacyHref}
+          <Link
+            to={security.privacyHref}
             className="underline underline-offset-2 hover:text-ink"
           >
             {security.privacyLinkLabel}
-          </a>
+          </Link>
         </p>
       </div>
     </section>

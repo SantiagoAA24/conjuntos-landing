@@ -10,12 +10,17 @@ export function NotFound() {
       <Seo
         title={page.seo.title}
         description={page.seo.description}
-        path="/"
+        path={page.path}
         noindex={page.seo.noindex}
       />
       <div className="container space-y-6 py-16">
         <h1 className="text-h1-mobile md:text-h1">{page.h1}</h1>
-        <Button href="/" variant="primary">
+        <p className="max-w-xl text-lead text-ink-muted">{page.body}</p>
+        <ul className="space-y-2 text-body text-ink">
+          <li>{site.correo}</li>
+          <li>{site.whatsapp}</li>
+        </ul>
+        <Button href={site.pages.home.path} variant="primary">
           {site.ui.volverAlInicioCta}
         </Button>
       </div>

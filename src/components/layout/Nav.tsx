@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui'
 import { Logo } from '@/components/layout/Logo'
 import { site } from '@/content/site'
@@ -13,13 +14,13 @@ export function Nav() {
           aria-label="Principal"
         >
           {site.nav.links.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className="text-body text-ink hover:text-accent"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -32,7 +33,7 @@ export function Nav() {
           >
             {site.ui.ingresar}
           </a>
-          <Button href="/demo" variant="primary">
+          <Button href={site.pages.demo.path} variant="primary">
             {site.ui.solicitarDemo}
           </Button>
         </div>

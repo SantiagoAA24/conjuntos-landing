@@ -11,6 +11,7 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:pages": "playwright test -c playwright.pages.config.ts",
     "check-placeholders": "node scripts/check-placeholders.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "build:prod": "npm run build && npm run check-placeholders"

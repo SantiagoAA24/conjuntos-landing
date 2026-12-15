@@ -1,4 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { isInternalAppPath } from '@/lib/paths'
 import { cn } from '@/lib/cn'
 
 type ButtonVariant = 'primary' | 'secondary' | 'onDark'
@@ -59,6 +61,14 @@ export function Button(props: ButtonProps) {
       ButtonAsLink,
       keyof ButtonSharedProps
     >
+
+    if (isInternalAppPath(href)) {
+      return (
+        <Link to={href} className={classes} {...anchorRest}>
+          {children}
+        </Link>
+      )
+    }
 
     return (
       <a href={href} className={classes} {...anchorRest}>

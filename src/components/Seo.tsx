@@ -6,7 +6,14 @@ type SeoProps = {
   description: string
   path: string
   noindex?: boolean
-  jsonLd?: object
+  jsonLd?: object | readonly object[]
+}
+
+function absoluteUrl(path: string): string {
+  if (path === '/' || path === '') {
+    return site.url
+  }
+  return `${site.url}${path.startsWith('/') ? path : `/${path}`}`
 }
 
 export function Seo({
@@ -16,8 +23,14 @@ export function Seo({
   noindex = false,
   jsonLd,
 }: SeoProps) {
-  const canonical = `https://${site.dominio}${path === '/' ? '' : path}`
+  const canonical = absoluteUrl(path)
+  const ogImage = `${site.url}/og.png`
   const robots = noindex ? 'noindex, nofollow' : 'index, follow'
+  const jsonLdItems = jsonLd
+    ? Array.isArray(jsonLd)
+      ? jsonLd
+      : [jsonLd]
+    : []
 
   return (
     <Head>
@@ -30,16 +43,24 @@ export function Seo({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={ogImage} />
       <meta property="og:locale" content="es_CO" />
       <meta property="og:site_name" content={site.nombre} />
 
-      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
 
-      {jsonLd ? (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      ) : null}
+      {jsonLdItems.map((item, index) => (
+        <script
+          // Contenido estático por página; el índice fija el orden de los bloques.
+          key={index}
+          type="application/ld+json"
+        >
+          {JSON.stringify(item)}
+        </script>
+      ))}
     </Head>
   )
 }
