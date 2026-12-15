@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { routes } from '@/App'
-import { hero, solution } from '@/content/home'
+import { hero, howItWorks, solution } from '@/content/home'
 import { site } from '@/content/site'
 
 vi.mock('@/components/Seo', () => ({
@@ -102,7 +102,7 @@ describe('rutas', () => {
     expect(first).toHaveTextContent(site.ui.saltarAlContenido)
   })
 
-  it('renderiza las seis tarjetas de solución y los cuatro ítems en construcción', async () => {
+  it('renderiza los módulos base, los activables y las tres fases del recorrido', async () => {
     renderAt('/')
     await screen.findByRole('heading', { level: 1, name: hero.h1 })
 
@@ -112,9 +112,30 @@ describe('rutas', () => {
       ).toBeInTheDocument()
     }
 
-    for (const item of solution.comingSoon.items) {
-      expect(screen.getByText(item)).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: solution.appearance.title,
+      }),
+    ).toBeInTheDocument()
+
+    const producto = document.getElementById('producto')
+    expect(producto).not.toBeNull()
+    for (const item of solution.activatable.items) {
+      expect(within(producto!).getByText(item)).toBeInTheDocument()
     }
+
+    for (const phase of howItWorks.phases) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: phase.title }),
+      ).toBeInTheDocument()
+      expect(phase.items).toHaveLength(
+        phase.title === 'Base' ? 5 : 4,
+      )
+    }
+    expect(
+      howItWorks.phases.flatMap((phase) => phase.items),
+    ).toHaveLength(13)
   })
 
   it('enlaza el menú a anclas existentes', async () => {

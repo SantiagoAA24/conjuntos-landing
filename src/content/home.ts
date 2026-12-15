@@ -1,14 +1,15 @@
 import type { LucideIcon } from 'lucide-react'
 import {
   Building2,
-  CalendarCheck,
   Clock,
   CreditCard,
   Eye,
   FileText,
-  ListChecks,
+  KeyRound,
+  LayoutDashboard,
   Lock,
   Megaphone,
+  Palette,
   Shield,
   ShieldCheck,
   Table2,
@@ -50,10 +51,15 @@ export type SolutionFeature = {
   body: string
 }
 
-export type HowItWorksStep = {
+export type HowItWorksMilestone = {
   n: number
   title: string
   body: string
+}
+
+export type HowItWorksPhase = {
+  title: string
+  items: HowItWorksMilestone[]
 }
 
 export type RoleCard = {
@@ -146,12 +152,27 @@ export const solution = {
   eyebrow: 'La solución',
   title: 'Un solo lugar para comunicar, cobrar y dar respuesta.',
   description:
-    'Esto es lo que ya funciona hoy en la app, para residentes, administración y consejo.',
+    'Módulos base siempre incluidos, otros que activas por conjunto, y apariencia a la medida de tu comunidad.',
   features: [
     {
+      icon: KeyRound,
+      title: 'Ingreso y roles',
+      body: 'Cada persona entra con su rol y ve solo lo que le corresponde.',
+    },
+    {
+      icon: Users,
+      title: 'Unidades y residentes',
+      body: 'Directorio del conjunto con unidades, residentes y datos al día.',
+    },
+    {
       icon: Megaphone,
-      title: 'Comunicados con lectura confirmada',
+      title: 'Comunicados',
       body: 'Publica avisos por audiencia y sabe quién los leyó, sin perseguir a nadie.',
+    },
+    {
+      icon: Table2,
+      title: 'Cobro y cartera',
+      body: 'Cobro mensual, cuotas extraordinarias, estado de cuenta y conciliación.',
     },
     {
       icon: CreditCard,
@@ -159,70 +180,127 @@ export const solution = {
       body: 'PSE, Nequi, Daviplata o tarjeta. El pago se aplica solo y llega el comprobante.',
     },
     {
-      icon: Table2,
-      title: 'Cobro mensual y cuotas extraordinarias',
-      body: 'Genera el cobro de todo el conjunto de una vez, con mora calculada.',
-    },
-    {
-      icon: ListChecks,
-      title: 'Cartera y conciliación',
-      body: 'Estado de cuenta por unidad y cierre del mes con todo registrado.',
-    },
-    {
       icon: Wrench,
-      title: 'Solicitudes con seguimiento',
-      body: 'Cada solicitud tiene estado, responsable y conversación. Nada se pierde en el chat.',
+      title: 'PQRS y mantenimiento',
+      body: 'Solicitudes con seguimiento y calendario de mantenimiento preventivo.',
     },
     {
-      icon: CalendarCheck,
-      title: 'Mantenimiento preventivo',
-      body: 'Calendario con recordatorios para que lo importante no se venza.',
+      icon: LayoutDashboard,
+      title: 'Panel',
+      body: 'Resumen del conjunto para operar el día a día desde un solo lugar.',
+    },
+    {
+      icon: FileText,
+      title: 'Documentos y contactos',
+      body: 'Documentos del conjunto y directorio de contactos a la mano.',
     },
   ] satisfies SolutionFeature[],
-  comingSoon: {
-    label: 'En construcción',
+  activatable: {
+    label: 'Activables por conjunto',
     items: [
       'Reservas de zonas comunes',
-      'Visitantes y portería',
+      'Portería y visitantes (QR)',
       'Paquetes',
-      'Asambleas',
+      'Emergencias y novedades de portería',
     ],
-    footnote: 'Los verás en la app cuando estén listos.',
+    footnote: 'Se activan según lo que necesite tu conjunto.',
   },
+  appearance: {
+    icon: Palette,
+    title: 'Modo claro u oscuro y color principal',
+    body: 'Cada conjunto elige el modo de la app y su color principal.',
+  } satisfies SolutionFeature,
 }
 
 export const howItWorks = {
   eyebrow: 'Cómo funciona',
-  title: 'Un mes completo, sin salir de la app.',
-  steps: [
+  title: 'El recorrido del producto, en tres fases.',
+  description:
+    'Trece hitos que cubren la base, la operación diaria y la portería con la comunidad.',
+  phases: [
     {
-      n: 1,
-      title: 'Genera el cobro',
-      body: 'La administración crea el cobro o lo reparte por coeficiente.',
+      title: 'Base',
+      items: [
+        {
+          n: 1,
+          title: 'Ingreso y roles',
+          body: 'Acceso con roles para residente, administración y consejo.',
+        },
+        {
+          n: 2,
+          title: 'Unidades y residentes',
+          body: 'Directorio del conjunto listo para operar.',
+        },
+        {
+          n: 3,
+          title: 'Panel',
+          body: 'Vista general para seguir el día a día.',
+        },
+        {
+          n: 4,
+          title: 'Documentos y contactos',
+          body: 'Archivos y contactos del conjunto en un solo lugar.',
+        },
+        {
+          n: 5,
+          title: 'Apariencia',
+          body: 'Modo claro u oscuro y color principal elegible.',
+        },
+      ],
     },
     {
-      n: 2,
-      title: 'Avisa',
-      body: 'Cada residente recibe la notificación y ve su saldo.',
+      title: 'Operación diaria',
+      items: [
+        {
+          n: 6,
+          title: 'Comunicados',
+          body: 'Avisos por audiencia con lectura confirmada.',
+        },
+        {
+          n: 7,
+          title: 'Cobro y cartera',
+          body: 'Cobros, mora, estados de cuenta y conciliación.',
+        },
+        {
+          n: 8,
+          title: 'Pago en línea',
+          body: 'PSE, Nequi, Daviplata o tarjeta, con comprobante.',
+        },
+        {
+          n: 9,
+          title: 'PQRS y mantenimiento',
+          body: 'Solicitudes con seguimiento y mantenimientos programados.',
+        },
+      ],
     },
     {
-      n: 3,
-      title: 'Paga en línea',
-      body: 'PSE, Nequi, Daviplata o tarjeta.',
+      title: 'Portería y comunidad',
+      items: [
+        {
+          n: 10,
+          title: 'Reservas de zonas comunes',
+          body: 'Reservas de espacios comunes del conjunto.',
+        },
+        {
+          n: 11,
+          title: 'Portería y visitantes (QR)',
+          body: 'Control de visitantes con acceso por QR.',
+        },
+        {
+          n: 12,
+          title: 'Paquetes',
+          body: 'Registro y entrega de paquetes en portería.',
+        },
+        {
+          n: 13,
+          title: 'Emergencias y novedades de portería',
+          body: 'Novedades y emergencias reportadas desde portería.',
+        },
+      ],
     },
-    {
-      n: 4,
-      title: 'Se aplica solo',
-      body: 'El pago llega a la deuda y el comprobante, al correo.',
-    },
-    {
-      n: 5,
-      title: 'Concilia y cierra',
-      body: 'Resumen del mes y todo registrado.',
-    },
-  ] satisfies HowItWorksStep[],
+  ] satisfies HowItWorksPhase[],
   footnote:
-    'Queda registrado quién pagó, cuánto, cuándo y por qué medio.',
+    'Los módulos base van incluidos; los de portería y comunidad se activan por conjunto.',
   desktop: {
     src: carteraImg,
     alt: 'Pantalla Cartera de la app Conjuntos con listado de unidades y saldos',
@@ -344,7 +422,7 @@ export const pricing = {
     'Sin letra pequeña. Las comisiones del medio de pago las define Wompi y se informan antes de activar los pagos.',
   period: 'por unidad al mes',
   perks: [
-    'Todos los módulos disponibles hoy',
+    'Módulos base incluidos; activables por conjunto',
     'Acompañamiento en la puesta en marcha',
     'Actualizaciones incluidas',
   ],
@@ -377,9 +455,9 @@ export const faq = {
     },
     {
       id: 'faq-modulos',
-      question: '¿Y las reservas, los visitantes, los paquetes y las asambleas?',
+      question: '¿Qué módulos incluye y cuáles se pueden activar?',
       answer:
-        'Están en construcción y llegarán a la app por etapas. El piloto no depende de ellos: empiezas con comunicados, cobro, pagos y solicitudes.',
+        'De base van ingreso y roles, unidades y residentes, comunicados, cobro y cartera, pago en línea, PQRS y mantenimiento, panel, y documentos y contactos. Por conjunto se pueden activar reservas de zonas comunes, portería y visitantes con QR, paquetes, y emergencias y novedades de portería. También eliges modo claro u oscuro y el color principal.',
     },
     {
       id: 'faq-piloto',

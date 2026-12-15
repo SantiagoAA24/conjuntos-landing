@@ -34,18 +34,26 @@ export function Solution() {
 
         <Card className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:gap-6">
           <p className="shrink-0 text-body font-bold text-ink">
-            {solution.comingSoon.label}
+            {solution.activatable.label}
           </p>
           <div className="flex flex-wrap gap-2">
-            {solution.comingSoon.items.map((item) => (
+            {solution.activatable.items.map((item) => (
               <Pill key={item} variant="neutral">
                 {item}
               </Pill>
             ))}
           </div>
           <p className="text-small text-ink-muted lg:ml-auto lg:shrink-0">
-            {solution.comingSoon.footnote}
+            {solution.activatable.footnote}
           </p>
+        </Card>
+
+        <Card className="flex flex-row items-start gap-4 p-5">
+          <IconCircle icon={solution.appearance.icon} className="shrink-0" />
+          <div className="space-y-2">
+            <h3 className="text-h3 text-ink">{solution.appearance.title}</h3>
+            <p className="text-body text-ink-muted">{solution.appearance.body}</p>
+          </div>
         </Card>
       </div>
     </section>
