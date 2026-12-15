@@ -55,6 +55,30 @@ export function Solution() {
             <p className="text-body text-ink-muted">{solution.appearance.body}</p>
           </div>
         </Card>
+
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {solution.shots.map((shot) => (
+            <li key={shot.alt} className="min-w-0">
+              <div
+                className={
+                  shot.width > shot.height
+                    ? 'overflow-hidden rounded-card border border-border'
+                    : 'mx-auto w-full max-w-[260px] overflow-hidden rounded-[32px] border border-border'
+                }
+              >
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

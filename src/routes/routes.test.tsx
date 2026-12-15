@@ -125,6 +125,14 @@ describe('rutas', () => {
       expect(within(producto!).getByText(item)).toBeInTheDocument()
     }
 
+    expect(solution.shots.length).toBeGreaterThanOrEqual(4)
+    for (const shot of solution.shots) {
+      const img = within(producto!).getByRole('img', { name: shot.alt })
+      expect(img).toHaveAttribute('loading', 'lazy')
+      expect(img).toHaveAttribute('width', String(shot.width))
+      expect(img).toHaveAttribute('height', String(shot.height))
+    }
+
     for (const phase of howItWorks.phases) {
       expect(
         screen.getByRole('heading', { level: 3, name: phase.title }),

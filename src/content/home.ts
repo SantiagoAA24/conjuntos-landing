@@ -18,9 +18,13 @@ import {
   Wrench,
 } from 'lucide-react'
 import carteraImg from '@/assets/app/A2-1-Cartera.webp'
+import panelImg from '@/assets/app/panel-administracion.webp'
+import paquetesImg from '@/assets/app/paquetes-por-recoger.webp'
+import porteriaImg from '@/assets/app/porteria-escaneo-qr.webp'
 import resumenImg from '@/assets/app/R2-1-Resumen.webp'
 import comprobanteImg from '@/assets/app/R2-3-Comprobante.webp'
 import comunicadoImg from '@/assets/app/R3-2-Detalle-de-comunicado.webp'
+import reservasImg from '@/assets/app/reservas-mis-reservas.webp'
 import { site } from '@/content/site'
 
 export type HomeCta = {
@@ -90,8 +94,8 @@ export type FaqItem = {
 
 export const hero = {
   pill: 'Para propiedad horizontal en Colombia',
-  h1: 'Tu conjunto, en un solo lugar: avisos, cobro, pago en línea y solicitudes.',
-  lead: 'Deja atrás los grupos de WhatsApp y las hojas de Excel. Cada comunicado, cada pago y cada solicitud queda registrado, y todos ven lo que les corresponde.',
+  h1: 'Tu conjunto, en un solo lugar: avisos, cobro, reservas, portería y paquetes.',
+  lead: 'Deja atrás WhatsApp y Excel. Comunicados, pagos, reservas, portería con QR y paquetes quedan registrados; cada quien ve lo suyo.',
   primaryCta: {
     label: 'Solicitar demo',
     href: '/demo',
@@ -211,6 +215,32 @@ export const solution = {
     title: 'Modo claro u oscuro y color principal',
     body: 'Cada conjunto elige el modo de la app y su color principal.',
   } satisfies SolutionFeature,
+  shots: [
+    {
+      src: panelImg,
+      alt: 'Panel de administración de Conjuntos con recaudo, cartera, solicitudes y reservas del día',
+      width: 960,
+      height: 600,
+    },
+    {
+      src: reservasImg,
+      alt: 'Pantalla Mis reservas de la app Conjuntos con reservas próximas de zonas comunes',
+      width: 390,
+      height: 844,
+    },
+    {
+      src: porteriaImg,
+      alt: 'Escáner de código QR de portería en la app Conjuntos para validar invitaciones de visitantes',
+      width: 390,
+      height: 844,
+    },
+    {
+      src: paquetesImg,
+      alt: 'Pantalla Paquetes de la app Conjuntos con listado de paquetes por recoger en portería',
+      width: 390,
+      height: 844,
+    },
+  ] satisfies HomePhone[],
 }
 
 export const howItWorks = {

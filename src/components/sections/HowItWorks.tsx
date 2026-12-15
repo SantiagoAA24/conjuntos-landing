@@ -56,6 +56,7 @@ export function HowItWorks() {
               alt={howItWorks.desktop.alt}
               width={howItWorks.desktop.width}
               height={howItWorks.desktop.height}
+              loading="lazy"
               decoding="async"
               className="block h-auto w-full max-w-full"
             />
@@ -67,6 +68,7 @@ export function HowItWorks() {
               alt={howItWorks.mobile.alt}
               width={howItWorks.mobile.width}
               height={howItWorks.mobile.height}
+              loading="lazy"
               decoding="async"
               className="block h-auto w-full max-w-full"
             />

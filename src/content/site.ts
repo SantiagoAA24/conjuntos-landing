@@ -46,7 +46,7 @@ export const site = {
       seo: {
         title: 'Conjuntos — Administra tu conjunto en un solo lugar',
         description:
-          'Avisos, cobro, pago en línea y solicitudes en una sola app para conjuntos residenciales y edificios en Colombia.',
+          'Avisos, cobro, pago, reservas, portería con QR y paquetes en una app para conjuntos y edificios en Colombia.',
       },
     },
     demo: {

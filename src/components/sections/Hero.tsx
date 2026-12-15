@@ -58,6 +58,7 @@ export function Hero() {
                 alt={secondPhone.alt}
                 width={secondPhone.width}
                 height={secondPhone.height}
+                loading="lazy"
                 decoding="async"
                 className="block h-auto w-full"
               />
