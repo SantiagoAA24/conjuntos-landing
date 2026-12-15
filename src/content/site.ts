@@ -9,16 +9,15 @@ function siteUrlFromEnv(): string {
 export const site = {
   nombre: 'Conjuntos',
   eslogan: 'La app para conjuntos residenciales y edificios en Colombia.',
-  /** URL pública sin barra final, p. ej. https://usuario.github.io/conjuntos-landing */
   url: siteUrlFromEnv(),
-  dominio: '[DOMINIO]',
-  precio: '[PRECIO]',
+  dominio: 'https://santiagoaa24.github.io/conjuntos-landing',  //
+  precio: '1.990.000 COP',  //
   condicionesPiloto: '[CONDICIONES DEL PILOTO]',
-  correo: '[CORREO]',
-  whatsapp: '[WHATSAPP]',
-  razonSocial: '[RAZÓN SOCIAL]',
-  nit: '[NIT]',
-  plazoRespuesta: '[PLAZO DE RESPUESTA]',
+  correo: 'santiago.acevedo.m24@gmail.com',  //
+  whatsapp: '3143910901',  //
+  razonSocial: 'Propizonta',  //
+  nit: '1234567890',  //
+  plazoRespuesta: '24 horas',  //
   privacidadRevisada: false,
   ui: {
     saltarAlContenido: 'Saltar al contenido',
