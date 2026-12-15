@@ -379,12 +379,12 @@ export const security = {
     {
       icon: Lock,
       title: 'Cada conjunto, aislado',
-      body: 'Un conjunto nunca ve datos de otro.',
+      body: 'Cada conjunto ve solo su información, comprobado con pruebas automáticas de aislamiento.',
     },
     {
       icon: ShieldCheck,
       title: 'Datos personales protegidos',
-      body: 'Autorización explícita y tratamiento según la Ley 1581.',
+      body: 'Autorización explícita y tratamiento según la Ley 1581. El teléfono del residente solo se muestra a la portería si él lo autoriza.',
     },
     {
       icon: FileText,
@@ -411,7 +411,7 @@ export const pilot = {
     {
       pill: 'Semana 1',
       title: 'Configuración',
-      body: 'Cargamos unidades y residentes contigo y definimos los cobros.',
+      body: 'Cargamos unidades y residentes contigo, activamos los módulos que el conjunto va a usar desde el primer día y la portería recibe una capacitación corta. Definimos los cobros.',
     },
     {
       pill: 'Semana 2',
@@ -469,15 +469,21 @@ export const faq = {
         'Cada conjunto ve únicamente su información. Los datos personales se tratan conforme a la Ley 1581 de 2012, con autorización explícita del residente. No usamos biometría.',
     },
     {
-      id: 'faq-modulos',
-      question: '¿Qué módulos incluye y cuáles se pueden activar?',
+      id: 'faq-incluye',
+      question: '¿Qué incluye la app hoy?',
       answer:
-        'De base van ingreso y roles, unidades y residentes, comunicados, cobro y cartera, pago en línea, PQRS y mantenimiento, panel, y documentos y contactos. Por conjunto se pueden activar reservas de zonas comunes, portería y visitantes con QR, paquetes, y emergencias y novedades de portería. También eliges modo claro u oscuro y el color principal.',
+        'Comunicados, cobro y pago en línea, PQRS, reservas de zonas comunes, portería con código QR, paquetes, emergencias, panel, documentos y contactos. Cada conjunto activa solo los módulos que necesita. Las asambleas y votaciones llegarán más adelante.',
+    },
+    {
+      id: 'faq-porteria',
+      question: '¿Los módulos de portería son obligatorios?',
+      answer:
+        'No. Reservas, portería, paquetes y emergencias se activan por conjunto.',
     },
     {
       id: 'faq-piloto',
       question: '¿Cuánto cuesta y cuánto dura el piloto?',
-      answer: `El piloto dura cuatro semanas con acompañamiento. El precio por unidad y las condiciones los conversamos en la demo: ${site.precio} y ${site.condicionesPiloto}.`,
+      answer: `El piloto dura cuatro semanas con acompañamiento. Se activan los módulos que el conjunto va a usar desde el primer día y la portería recibe una capacitación corta. El precio por unidad y las condiciones los conversamos en la demo: ${site.precio} y ${site.condicionesPiloto}.`,
     },
   ] satisfies FaqItem[],
 }

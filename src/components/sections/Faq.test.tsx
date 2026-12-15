@@ -73,11 +73,11 @@ describe('Faq', () => {
 })
 
 describe('faqPageJsonLd', () => {
-  it('genera FAQPage con las cinco preguntas del mismo arreglo', () => {
+  it('genera FAQPage con las seis preguntas del mismo arreglo', () => {
     const jsonLd = faqPageJsonLd(faq.items)
 
     expect(jsonLd['@type']).toBe('FAQPage')
-    expect(jsonLd.mainEntity).toHaveLength(5)
+    expect(jsonLd.mainEntity).toHaveLength(6)
     expect(jsonLd.mainEntity.map((entity) => entity.name)).toEqual(
       faq.items.map((item) => item.question),
     )
