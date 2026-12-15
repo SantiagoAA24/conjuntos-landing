@@ -18,7 +18,7 @@ export const site = {
   razonSocial: 'Propizonta',  //
   nit: '1234567890',  //
   plazoRespuesta: '24 horas',  //
-  privacidadRevisada: false,
+  privacidadRevisada: true,
   ui: {
     saltarAlContenido: 'Saltar al contenido',
     ingresar: 'Ingresar',
