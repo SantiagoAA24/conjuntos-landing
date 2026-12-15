@@ -12,7 +12,7 @@ export const site = {
   url: siteUrlFromEnv(),
   dominio: 'https://santiagoaa24.github.io/conjuntos-landing',  //
   precio: '1.990.000 COP',  //
-  condicionesPiloto: '[CONDICIONES DEL PILOTO]',
+  condicionesPiloto: 'Piloto de 4 semanas. Sin permanencia. El precio se confirma en la demo.',  //
   correo: 'santiago.acevedo.m24@gmail.com',  //
   whatsapp: '3143910901',  //
   razonSocial: 'Propizonta',  //
