@@ -4,7 +4,7 @@ Texto tal cual aparece en el diseño, por pantalla. La versión móvil repite el
 
 
 ## Inicio (escritorio)
-Conjuntos
+Propizona
 Producto
 Cómo funciona
 Seguridad
@@ -199,7 +199,7 @@ Lleva tu conjunto a un solo lugar.
 Agenda una demo de 30 minutos y mira la app con los datos de tu propio conjunto.
 
 Solicitar demo
-Conjuntos
+Propizona
 
 La app para conjuntos residenciales y edificios en Colombia.
 
@@ -217,7 +217,7 @@ Contacto
 Responsable del tratamiento de datos: [RAZÓN SOCIAL]
 
 ## Inicio (móvil)
-Conjuntos
+Propizona
 Solicitar demo
 Para propiedad horizontal en Colombia
 Tu conjunto, en un solo lugar: avisos, cobro, pago en línea y solicitudes.
@@ -370,13 +370,13 @@ Lleva tu conjunto a un solo lugar.
 Agenda una demo de 30 minutos y mira la app con los datos de tu conjunto.
 
 Solicitar demo
-Conjuntos
+Propizona
 Política de privacidad
 [CORREO] · [WHATSAPP]
 © 2026 [RAZÓN SOCIAL] · NIT [NIT]. Responsable del tratamiento de datos: [RAZÓN SOCIAL].
 
 ## Solicitar demo
-Conjuntos
+Propizona
 Volver al inicio
 Demo de 30 minutos
 Mira la app con los datos de tu conjunto.
@@ -417,7 +417,7 @@ Responderemos en [PLAZO DE RESPUESTA]. No compartimos tus datos con terceros.
 Política de privacidad
 
 ## Demo solicitada
-Conjuntos
+Propizona
 Recibimos tu solicitud.
 
 Te escribiremos a tu correo en [PLAZO DE RESPUESTA] para acordar la fecha de la demo.
@@ -431,7 +431,7 @@ Volver al inicio
 Política de privacidad
 
 ## Política de privacidad
-Conjuntos
+Propizona
 Volver al inicio
 Política de privacidad
 

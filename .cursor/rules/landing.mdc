@@ -1,9 +1,9 @@
 ---
-description: Contexto y reglas de la landing de Conjuntos
+description: Contexto y reglas de la landing de Propizona
 alwaysApply: true
 ---
 
-Este repositorio ES la landing de Conjuntos (app para conjuntos residenciales y edificios en Colombia). Cuando `docs/landing/PLAN.md` mencione la carpeta `landing/`, se refiere a la raíz de este repo.
+Este repositorio ES la landing de Propizona (app para conjuntos residenciales y edificios en Colombia). Cuando `docs/landing/PLAN.md` mencione la carpeta `landing/`, se refiere a la raíz de este repo.
 
 Antes de empezar cualquier paso, lee `docs/landing/SYSTEM_DESIGN.md` y mira las pantallas que el paso indique en `docs/landing/screens/` (hay recortes por sección en `screens/slices/`). Los textos exactos están en `docs/landing/COPY.md` y los tokens en `docs/landing/tokens.json`.
 

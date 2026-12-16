@@ -3,7 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const basePath = '/conjuntos-landing'
+const basePath = '/propizona-landing'
 const pages = ['/', '/demo/', '/gracias/', '/privacidad/'] as const
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
@@ -40,7 +40,7 @@ test.describe('GitHub Pages base path', () => {
 
     const htmlFiles = await walkHtml(distDir)
     const absoluteWithoutBase =
-      /(?:href|src)="\/(?!conjuntos-landing\/)[^"]*"/g
+      /(?:href|src)="\/(?!propizona-landing\/)[^"]*"/g
 
     for (const file of htmlFiles) {
       const html = await readFile(file, 'utf8')

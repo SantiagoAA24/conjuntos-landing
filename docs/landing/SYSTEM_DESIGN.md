@@ -1,4 +1,4 @@
-# Diseño del sistema — Landing de Conjuntos
+# Diseño del sistema — Landing de Propizona
 
 La landing es un sitio estático publicado en Cloudflare Pages. La única pieza de backend es el endpoint que guarda las solicitudes de demo, que vive en la API FastAPI de la app (otro repositorio).
 
@@ -25,7 +25,7 @@ Solo el formulario habla con la API; el resto de la landing es estático.
 
 | Pieza | Dónde vive | Qué hace |
 | --- | --- | --- |
-| Landing (React prerenderizada) | Repositorio `conjuntos-landing`, publicada en Cloudflare Pages | Contenido, SEO y formulario |
+| Landing (React prerenderizada) | Repositorio `propizona-landing`, publicada en GitHub Pages (dominio `propizona.com`) | Contenido, SEO y formulario |
 | Endpoint `POST /public/leads` | Repositorio de la app (FastAPI) | Valida, descarta bots, limita intentos y guarda |
 | Tabla `solicitud_demo` | Postgres de la app | Guarda cada solicitud con su consentimiento |
 | Contador de límite | Redis de la app | Cuenta intentos por IP y por hora |
@@ -62,7 +62,7 @@ Respuestas: `202 {"ok": true}` si se guardó (o si era un bot); `422` si algún 
 ## Estructura del repositorio
 
 ```text
-conjuntos-landing/
+propizona-landing/
 ├─ .cursor/rules/landing.mdc
 ├─ .github/workflows/landing-ci.yml
 ├─ docs/landing/            pantallas, SYSTEM_DESIGN.md, PLAN.md, tokens.json, COPY.md
@@ -112,7 +112,7 @@ conjuntos-landing/
 
 ## Sistema visual
 
-Los tokens (colores, tipografía, espaciado y radios) están en `tokens.json`, exportados del sistema de diseño Conjuntos. Tipografía DM Sans 400, 500 y 700. Sin sombras: tarjetas con borde de 1 px. Íconos de trazo redondeado de 2 px. Objetivos táctiles de al menos 44 px. Foco: contorno de 3 px en `accent` con desfase de 2 px.
+Los tokens (colores, tipografía, espaciado y radios) están en `tokens.json`, exportados del sistema de diseño Propizona. Tipografía DM Sans 400, 500 y 700. Sin sombras: tarjetas con borde de 1 px. Íconos de trazo redondeado de 2 px. Objetivos táctiles de al menos 44 px. Foco: contorno de 3 px en `accent` con desfase de 2 px.
 
 ## Riesgos y decisiones abiertas
 

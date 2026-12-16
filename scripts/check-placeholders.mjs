@@ -69,7 +69,7 @@ if (!siteUrl.startsWith('https://')) {
 }
 if (siteUrl.endsWith('/')) {
   findings.push(
-    'site.url / VITE_SITE_URL no debe terminar en barra (ej. https://usuario.github.io/conjuntos-landing)',
+    'site.url / VITE_SITE_URL no debe terminar en barra (ej. https://propizona.com)',
   )
 }
 

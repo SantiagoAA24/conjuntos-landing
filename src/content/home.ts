@@ -109,13 +109,13 @@ export const hero = {
   phones: [
     {
       src: resumenImg,
-      alt: 'Pantalla Resumen de la app Conjuntos con saldo a pagar y botón Pagar',
+      alt: 'Pantalla Resumen de la app Propizona con saldo a pagar y botón Pagar',
       width: 390,
       height: 844,
     },
     {
       src: comunicadoImg,
-      alt: 'Pantalla Detalle de comunicado de la app Conjuntos',
+      alt: 'Pantalla Detalle de comunicado de la app Propizona',
       width: 390,
       height: 844,
     },
@@ -218,25 +218,25 @@ export const solution = {
   shots: [
     {
       src: panelImg,
-      alt: 'Panel de administración de Conjuntos con recaudo, cartera, solicitudes y reservas del día',
+      alt: 'Panel de administración de Propizona con recaudo, cartera, solicitudes y reservas del día',
       width: 960,
       height: 600,
     },
     {
       src: reservasImg,
-      alt: 'Pantalla Mis reservas de la app Conjuntos con reservas próximas de zonas comunes',
+      alt: 'Pantalla Mis reservas de la app Propizona con reservas próximas de zonas comunes',
       width: 390,
       height: 844,
     },
     {
       src: porteriaImg,
-      alt: 'Escáner de código QR de portería en la app Conjuntos para validar invitaciones de visitantes',
+      alt: 'Escáner de código QR de portería en la app Propizona para validar invitaciones de visitantes',
       width: 390,
       height: 844,
     },
     {
       src: paquetesImg,
-      alt: 'Pantalla Paquetes de la app Conjuntos con listado de paquetes por recoger en portería',
+      alt: 'Pantalla Paquetes de la app Propizona con listado de paquetes por recoger en portería',
       width: 390,
       height: 844,
     },
@@ -334,13 +334,13 @@ export const howItWorks = {
     'Los módulos base van incluidos; los de portería y comunidad se activan por conjunto.',
   desktop: {
     src: carteraImg,
-    alt: 'Pantalla Cartera de la app Conjuntos con listado de unidades y saldos',
+    alt: 'Pantalla Cartera de la app Propizona con listado de unidades y saldos',
     width: 1440,
     height: 900,
   } satisfies HomePhone,
   mobile: {
     src: comprobanteImg,
-    alt: 'Pantalla Comprobante de pago exitoso de la app Conjuntos',
+    alt: 'Pantalla Comprobante de pago exitoso de la app Propizona',
     width: 390,
     height: 844,
   } satisfies HomePhone,

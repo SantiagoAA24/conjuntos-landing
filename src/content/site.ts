@@ -7,17 +7,17 @@ function siteUrlFromEnv(): string {
 }
 
 export const site = {
-  nombre: 'Conjuntos',
+  nombre: 'Propizona',
   eslogan: 'La app para conjuntos residenciales y edificios en Colombia.',
   url: siteUrlFromEnv(),
-  dominio: 'https://propizona.com',  //
-  precio: '4.900 COP',  //
-  condicionesPiloto: 'Piloto de 12 semanas sin costo. Objetivo: Ganar-Ganar',  //
+  dominio: 'https://propizona.com',
+  precio: '4.900 COP',
+  condicionesPiloto: 'Piloto de 12 semanas sin costo. Objetivo: Ganar-Ganar',
   correo: 'contacto@propizona.com',
-  whatsapp: '3143910901',  //
+  whatsapp: '3143910901',
   razonSocial: 'Propizona',
-  nit: '',  //
-  plazoRespuesta: '24 horas',  //
+  nit: '',
+  plazoRespuesta: '24 horas',
   privacidadRevisada: true,
   ui: {
     saltarAlContenido: 'Saltar al contenido',
@@ -54,7 +54,7 @@ export const site = {
       h1: 'Inicio',
       path: '/',
       seo: {
-        title: 'Conjuntos — Administra tu conjunto en un solo lugar',
+        title: 'Propizona — Administra tu conjunto en un solo lugar',
         description:
           'Avisos, cobro, pago, reservas, portería con QR y paquetes en una app para conjuntos y edificios en Colombia.',
       },
@@ -63,7 +63,7 @@ export const site = {
       h1: 'Solicitar demo',
       path: '/demo',
       seo: {
-        title: 'Solicitar demo — Conjuntos',
+        title: 'Solicitar demo — Propizona',
         description:
           'Agenda una demostración de 30 minutos y mira la app con los datos de tu conjunto. Sin compromiso.',
       },
@@ -72,7 +72,7 @@ export const site = {
       h1: 'Recibimos tu solicitud.',
       path: '/gracias',
       seo: {
-        title: 'Solicitud recibida — Conjuntos',
+        title: 'Solicitud recibida — Propizona',
         description:
           'Recibimos tu solicitud de demo. Te escribiremos para acordar la fecha.',
         noindex: true,
@@ -82,9 +82,9 @@ export const site = {
       h1: 'Política de privacidad',
       path: '/privacidad',
       seo: {
-        title: 'Política de privacidad — Conjuntos',
+        title: 'Política de privacidad — Propizona',
         description:
-          'Cómo tratamos los datos personales en Conjuntos conforme a la Ley 1581 de 2012.',
+          'Cómo tratamos los datos personales en Propizona conforme a la Ley 1581 de 2012.',
       },
     },
     notFound: {
@@ -92,7 +92,7 @@ export const site = {
       path: '/404',
       body: 'La página que buscas no existe o fue movida. Si necesitas ayuda, escríbenos:',
       seo: {
-        title: 'Página no encontrada — Conjuntos',
+        title: 'Página no encontrada — Propizona',
         description: 'La página que buscas no existe o fue movida.',
         noindex: true,
       },

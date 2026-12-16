@@ -14,7 +14,7 @@ Son cuatro páginas (Inicio, Solicitar demo, Demo solicitada y Política de priv
 | --- | --- | --- |
 | Base | Vite + React + TypeScript + React Router | Es tu stack y no necesitas un framework de servidor |
 | SEO | `vite-react-ssg` (prerender a HTML estático) | Un SPA puro se indexa peor; así Google y las vistas previas ven el contenido |
-| Estilos | Tailwind con los tokens de Conjuntos | Mismos colores, radios y tipografía que la app |
+| Estilos | Tailwind con los tokens de Propizona | Mismos colores, radios y tipografía que la app |
 | Fuente | `@fontsource/dm-sans` (400, 500, 700) | Se sirve desde tu dominio: más rápido, sin Google Fonts y con CSP estricta |
 | Íconos | `lucide-react` | Trazo redondeado de 2 px, como pide el sistema de diseño |
 | Formulario | React Hook Form + Zod | Igual que la app |
@@ -282,7 +282,7 @@ En Cursor, abre Settings > Rules y confirma que aparece `landing`. Empieza cada 
 
 ## Paso 1 — Proyecto base y tokens de diseño
 
-Objetivo: un proyecto que compila, con los colores, radios y tipografía de Conjuntos ya configurados y una pantalla de prueba que los muestra.
+Objetivo: un proyecto que compila, con los colores, radios y tipografía de Propizona ya configurados y una pantalla de prueba que los muestra.
 
 **Prompt para Cursor**
 
@@ -330,12 +330,12 @@ Objetivo: las cuatro páginas existen, comparten cabecera y pie, y el build gene
 En la raíz de este repo, adjunto `docs/landing/inicio.png`, `demo.png`, `gracias.png` y `privacidad.png` como referencia visual.
 
 1. Instala `vite-react-ssg` y cámbialo por el arranque normal de Vite para que el build prerenderice cada ruta a HTML. Rutas: `/` (Home), `/demo` (Demo), `/gracias` (Gracias), `/privacidad` (Privacidad) y una 404 con enlace al inicio. Elimina la ruta temporal `/tokens` del bundle de producción (déjala solo en desarrollo).
-2. `src/content/site.ts`: objeto único con nombre ("Conjuntos"), eslogan, dominio, y los marcadores que aún no tenemos, escritos exactamente así: `[PRECIO]`, `[CONDICIONES DEL PILOTO]`, `[CORREO]`, `[WHATSAPP]`, `[RAZÓN SOCIAL]`, `[NIT]`, `[PLAZO DE RESPUESTA]`, `[DOMINIO]`. Ningún componente escribe esos valores a mano: todos leen de aquí.
+2. `src/content/site.ts`: objeto único con nombre ("Propizona"), eslogan, dominio, y los marcadores que aún no tenemos, escritos exactamente así: `[PRECIO]`, `[CONDICIONES DEL PILOTO]`, `[CORREO]`, `[WHATSAPP]`, `[RAZÓN SOCIAL]`, `[NIT]`, `[PLAZO DE RESPUESTA]`, `[DOMINIO]`. Ningún componente escribe esos valores a mano: todos leen de aquí.
 3. `components/layout/Layout.tsx` con `Nav`, `Footer` y un enlace "Saltar al contenido" (visible al enfocar). El `<main>` lleva `id="contenido"`.
-   - Nav: logo (cuadro accent de 40px con ícono Building2 + "Conjuntos"), enlaces a anclas de Inicio (Producto, Cómo funciona, Seguridad, Piloto, Preguntas), "Ingresar" (enlace de texto, href temporal "#") y botón "Solicitar demo" hacia `/demo`. En móvil: solo logo + botón "Solicitar demo".
+   - Nav: logo (cuadro accent de 40px con ícono Building2 + "Propizona"), enlaces a anclas de Inicio (Producto, Cómo funciona, Seguridad, Piloto, Preguntas), "Ingresar" (enlace de texto, href temporal "#") y botón "Solicitar demo" hacia `/demo`. En móvil: solo logo + botón "Solicitar demo".
    - Footer: fondo ink, columnas Producto, Legal (Política de privacidad hacia `/privacidad`) y Contacto, y línea legal con razón social y NIT.
    - Las páginas Demo, Gracias y Privacidad usan una cabecera mínima (logo + "Volver al inicio") y el pie corto, como en los diseños.
-4. SEO: componente `Seo` (usa el `<Head>` de vite-react-ssg) con `title`, `description`, `canonical` (de site.dominio), Open Graph y Twitter Card. Títulos en español, por ejemplo "Conjuntos — Administra tu conjunto en un solo lugar". Las páginas `/demo`, `/gracias` y `/privacidad` llevan descripción propia; `/gracias` lleva `noindex`.
+4. SEO: componente `Seo` (usa el `<Head>` de vite-react-ssg) con `title`, `description`, `canonical` (de site.dominio), Open Graph y Twitter Card. Títulos en español, por ejemplo "Propizona — Administra tu conjunto en un solo lugar". Las páginas `/demo`, `/gracias` y `/privacidad` llevan descripción propia; `/gracias` lleva `noindex`.
 5. `<html lang="es">`, favicon placeholder con el logo y `theme-color` accent.
 6. Páginas con un `<h1>` provisional cada una; el contenido real llega en los pasos siguientes.
 7. Pruebas: cada ruta renderiza su h1 y el enlace "Saltar al contenido" es el primer elemento enfocable.

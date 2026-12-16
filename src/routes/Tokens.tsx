@@ -1,5 +1,6 @@
 import { Building2, Check, Shield } from 'lucide-react'
 import { Button, Card, IconCircle, Pill } from '@/components/ui'
+import { site } from '@/content/site'
 
 const palette = [
   { name: 'ground', className: 'bg-ground border border-border' },
@@ -28,7 +29,7 @@ export function Component() {
     <div className="container space-y-16 py-12">
       <header className="space-y-3">
         <p className="text-small font-bold text-accent">Design system</p>
-        <h1 className="text-h1-mobile md:text-h1">Tokens de Conjuntos</h1>
+        <h1 className="text-h1-mobile md:text-h1">Tokens de {site.nombre}</h1>
         <p className="max-w-2xl text-lead text-ink-muted">
           Página temporal para validar paleta, tipografía y componentes base.
         </p>

@@ -1,36 +1,45 @@
 # Despliegue en GitHub Pages
 
-La landing se publica como sitio de proyecto en:
+La landing se publica con dominio propio:
 
-`https://<usuario>.github.io/conjuntos-landing/`
+`https://propizona.com`
 
-No usa dominio propio: la ruta base es `/conjuntos-landing/`.
+Con dominio custom, la ruta base es `/` (no `/propizona-landing/`).
+
+La URL de proyecto (`https://<usuario>.github.io/propizona-landing/`) sigue existiendo como respaldo si no hay dominio custom; en ese caso la base sería `/propizona-landing/`.
 
 ## Variables de entorno en el build
 
-| Variable | Local (default) | GitHub Pages |
+| Variable | Local (default) | Producción (dominio propio) |
 | --- | --- | --- |
-| `VITE_BASE_PATH` | `/` | `/conjuntos-landing/` |
-| `VITE_SITE_URL` | `https://usuario.github.io/conjuntos-landing` (sin barra final) | Igual, con tu usuario |
+| `VITE_BASE_PATH` | `/` | `/` |
+| `VITE_SITE_URL` | `https://propizona.com` (sin barra final) | Igual |
 | `VITE_API_URL` | `http://localhost:8000` | Origen HTTPS de la API de leads |
 
 Ejemplo de build de producción:
 
 ```bash
-VITE_BASE_PATH=/conjuntos-landing/ \
-VITE_SITE_URL=https://TU-USUARIO.github.io/conjuntos-landing \
+VITE_BASE_PATH=/ \
+VITE_SITE_URL=https://propizona.com \
 VITE_API_URL=https://api.tu-dominio.com \
 npm run build:prod
 ```
 
 `build:prod` falla mientras queden marcadores en el HTML, `privacidadRevisada` sea `false`, o `VITE_SITE_URL` no sea `https://…` sin barra final.
 
+## Dominio custom
+
+1. En Hostinger (DNS): cuatro registros A de `@` a las IPs de GitHub Pages y CNAME de `www` a `<usuario>.github.io`.
+2. En el repo: `public/CNAME` con `propizona.com` (incluido en el deploy).
+3. Repo → Settings → Pages → Custom domain → `propizona.com` → Enforce HTTPS.
+4. Variables de Actions: `VITE_BASE_PATH=/`, `VITE_SITE_URL=https://propizona.com`, `VITE_API_URL=…`.
+5. En el backend, agrega el origen a `LANDING_ORIGINS` (por ejemplo `https://propizona.com`).
+
 ## GitHub Actions / Pages
 
-1. Settings → Pages → Build and deployment: GitHub Actions (o carpeta `/docs` / branch, según tu workflow).
-2. El artefacto a publicar es `dist/` (incluye `.nojekyll` y `404.html`).
-3. Configura los secretos/variables anteriores en el entorno del workflow.
-4. En el backend, agrega el origen de la landing a `LANDING_ORIGINS` (por ejemplo `https://TU-USUARIO.github.io`).
+1. Settings → Pages → Build and deployment: GitHub Actions.
+2. El artefacto a publicar es `dist/` (incluye `.nojekyll`, `404.html` y `CNAME`).
+3. Configura las variables anteriores en el entorno del workflow.
 
 ## Cabeceras de seguridad
 
@@ -49,18 +58,18 @@ Limitaciones de Pages (no se pueden aplicar vía meta):
 - **HSTS** (`Strict-Transport-Security`): solo cabecera HTTP; Pages no la deja configurar.
 - **frame-ancestors**: la CSP en `<meta http-equiv>` la ignora el navegador; no sustituye `X-Frame-Options` / CSP por cabecera.
 
-Cuando haya dominio propio en un host que sí permita cabeceras (p. ej. Cloudflare Pages), se puede reactivar el contenido de `_headers.inactive` como `_headers`.
+Cuando haya un host que sí permita cabeceras (p. ej. Cloudflare Pages), se puede reactivar el contenido de `_headers.inactive` como `_headers`.
 
-## Comprobaciones locales con base path
+## Comprobaciones locales con base path de proyecto
 
 ```bash
-VITE_BASE_PATH=/conjuntos-landing/ \
-VITE_SITE_URL=https://example.github.io/conjuntos-landing \
+VITE_BASE_PATH=/propizona-landing/ \
+VITE_SITE_URL=https://example.github.io/propizona-landing \
 VITE_API_URL=http://localhost:8000 \
 npm run build
 
 npm run preview
-# Abre http://127.0.0.1:4173/conjuntos-landing/
+# Abre http://127.0.0.1:4173/propizona-landing/
 
 npm run test:e2e:pages
 ```
