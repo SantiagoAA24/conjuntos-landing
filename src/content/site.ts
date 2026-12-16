@@ -10,13 +10,13 @@ export const site = {
   nombre: 'Conjuntos',
   eslogan: 'La app para conjuntos residenciales y edificios en Colombia.',
   url: siteUrlFromEnv(),
-  dominio: 'https://santiagoaa24.github.io/conjuntos-landing',  //
-  precio: '1.990.000 COP',  //
-  condicionesPiloto: 'Piloto de 4 semanas. Sin permanencia. El precio se confirma en la demo.',  //
-  correo: 'santiago.acevedo.m24@gmail.com',  //
+  dominio: 'https://santiagoaa24.github.io/propizona',  //
+  precio: '4.900 COP',  //
+  condicionesPiloto: 'Piloto de 12 semanas sin costo. Objetivo: Ganar-Ganar',  //
+  correo: 'contacto@propizona.com',
   whatsapp: '3143910901',  //
-  razonSocial: 'Propizonta',  //
-  nit: '1234567890',  //
+  razonSocial: 'Propizona',
+  nit: '',  //
   plazoRespuesta: '24 horas',  //
   privacidadRevisada: true,
   ui: {
